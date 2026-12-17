@@ -1,0 +1,71 @@
+# Gradle
+.gradle/
+build/
+*/build/
+!/gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration
+local.properties
+*.local.properties
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android
+*.apk
+*.ap_
+*.aab
+output/
+*.hprof
+
+# Logs
+*.log
+
+# Test reports
+*/build/reports/
+*/build/test-results/
+
+# Signing
+*.keystore
+*.jks
+signing.properties
+
+# DataStore
+*.datastore
+
+# Room
+schemas/
+
+# Compose
+compose-results/
+
+# Firebase
+google-services.json
+
+# Crashlytics
+*.mapping.txt
+
+# Profiling
+*.trace
+*.perf
+
+# Coverage
+*.ec
+*.exec
+coverage/
+*.coverage/
+
+# Kotlin
+*.klib
+
+# Multiplatform
+.scheme-settings
