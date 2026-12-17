@@ -12,6 +12,12 @@ pluginManagement {
             if (requested.id.id == "org.jetbrains.kotlin.android") {
                 useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.0")
             }
+            if (requested.id.id == "org.jetbrains.kotlin.kapt") {
+                useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.0")
+            }
+            if (requested.id.id == "org.jetbrains.kotlin.plugin.compose") {
+                useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.0")
+            }
             if (requested.id.id == "com.google.dagger.hilt.android") {
                 useModule("com.google.dagger:hilt-android-gradle-plugin:2.51.1")
             }
@@ -27,11 +33,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-    }
-    versionCatalogs {
-        create("libs") {
-            from(files("gradle/libs.versions.toml"))
-        }
     }
 }
 
