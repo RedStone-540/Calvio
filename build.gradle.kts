@@ -1,19 +1,3 @@
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-        gradlePluginPortal()
-    }
-    dependencies {
-        classpath(libs.plugins.android.application)
-        classpath(libs.plugins.kotlin.android)
-        classpath(libs.plugins.kotlin.compose)
-        classpath(libs.plugins.kotlin.serialization)
-        classpath(libs.plugins.hilt)
-        classpath(libs.plugins.kotlin.kapt)
-    }
-}
-
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
