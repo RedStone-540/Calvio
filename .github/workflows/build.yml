@@ -21,27 +21,21 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install latest cmdline-tools
+      - name: Install latest cmdline-tools and accept licenses
         run: |
           cd /usr/local/lib/android/sdk
-          rm -rf cmdline-tools/latest
-          unzip -q cmdline-tools/7.0/lib/*.zip -d cmdline-tools/ 2>/dev/null || true
-          # Download latest cmdline-tools
+          # Backup old
+          mv cmdline-tools cmdline-tools.bak 2>/dev/null || true
+          # Download latest cmdline-tools (version 13.0 / 11076708)
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/cmdline-tools.zip
+          mkdir -p cmdline-tools
           unzip -q /tmp/cmdline-tools.zip -d cmdline-tools/
           mv cmdline-tools/cmdline-tools cmdline-tools/latest
-          rm -rf cmdline-tools/7.0 /tmp/cmdline-tools.zip
-
-      - name: Accept SDK licenses
-        run: |
-          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v2
-        with:
-          api-level: 34
-          ndk-version: r27c
-          cmdline-tools-version: 7.0
+          rm -rf cmdline-tools.bak /tmp/cmdline-tools.zip
+          # Accept licenses
+          yes | cmdline-tools/latest/bin/sdkmanager --licenses
+          # Install required packages
+          cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" "ndk;27.1.12297006"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -50,9 +44,15 @@ jobs:
 
       - name: Build Debug APK
         run: gradle assembleDebug
+        env:
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+          ANDROID_HOME: /usr/local/lib/android/sdk
 
       - name: Build Release APK
         run: gradle assembleRelease
+        env:
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+          ANDROID_HOME: /usr/local/lib/android/sdk
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
