@@ -36,7 +36,7 @@
         </activity>
 
         <receiver
-            android:name="androidx.glance.appwidget.GlanceAppWidgetReceiver"
+            android:name=".presentation.widget.ScheduleWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_name"
             android:permission="android.permission.BIND_APPWIDGET">
